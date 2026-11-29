@@ -1,7 +1,7 @@
 import { getHexHue, setHexHue } from "./colorUtils";
 
 export default function ColorSlider({ label, value, onChange, className = "" }) {
-  const color = /^#[\\da-f]{6}$/i.test(value || "") ? value : "#000000";
+  const color = /^#[\da-f]{6}$/i.test(value || "") ? value : "#000000";
 
   return (
     <div className={`aurora-color-control min-w-0 space-y-2 ${className}`}>

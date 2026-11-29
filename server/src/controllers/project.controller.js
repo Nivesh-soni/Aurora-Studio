@@ -6,6 +6,7 @@ import { deflateSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Project from "../models/project.model.js";
+import { ffmpegPath, ffprobePath } from "../services/ffmpeg.service.js";
 
 const uploadsDirectory = fileURLToPath(
   new URL("../../uploads/", import.meta.url),
@@ -242,14 +243,6 @@ const getFontPath = (family, isEmoji = false) => {
 
 const probeHasAudio = (filename) =>
   new Promise((resolve, reject) => {
-    const ffprobePath =
-      process.env.FFPROBE_PATH ||
-      (process.env.FFMPEG_PATH
-        ? path.join(
-            path.dirname(process.env.FFMPEG_PATH),
-            process.platform === "win32" ? "ffprobe.exe" : "ffprobe",
-          )
-        : "ffprobe");
     const probe = spawn(
       ffprobePath,
       [
@@ -272,7 +265,7 @@ const probeHasAudio = (filename) =>
     probe.on("error", () =>
       reject(
         new Error(
-          "FFprobe is unavailable. Install FFmpeg/FFprobe or set FFPROBE_PATH.",
+          "FFprobe is unavailable. Reinstall server dependencies.",
         ),
       ),
     );
@@ -1175,7 +1168,7 @@ export const exportProject = async (req, res, next) => {
       await cleanupShapeFiles();
       return res.status(409).json({ error: "Export cancelled." });
     }
-    const ffmpeg = spawn(process.env.FFMPEG_PATH || "ffmpeg", args, {
+    const ffmpeg = spawn(ffmpegPath, args, {
       windowsHide: true,
     });
     task.process = ffmpeg;
@@ -1230,7 +1223,7 @@ export const exportProject = async (req, res, next) => {
       const failure = new Error(`Unable to start FFmpeg: ${error.message}`);
       failure.status = 503;
       failure.publicMessage =
-        "FFmpeg is unavailable. Install it or set FFMPEG_PATH on the server.";
+        "FFmpeg is unavailable. Reinstall server dependencies.";
       next(failure);
     });
     ffmpeg.on("close", (code) => {

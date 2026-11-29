@@ -183,7 +183,7 @@ export default function Timeline({
               className="relative flex h-[52px] border-b border-white/[0.06]"
               style={{ backgroundImage: "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px)", backgroundSize: `${scale}px 100%` }}
             >
-              <div data-no-scrub className="sticky left-0 z-10 flex w-32 shrink-0 items-center gap-2 border-r border-white/[0.08] bg-[#10141b] px-3 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              <div data-no-scrub className="sticky left-0 z-30 flex w-32 shrink-0 items-center gap-2 border-r border-white/[0.08] bg-[#10141b] px-3 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                 {track.group === "media" ? <Film size={14} /> : track.group === "audio" ? <Music2 size={14} /> : track.group === "elements" ? <Shapes size={14} /> : <Type size={14} />}
                 {track.group} {track.number}
               </div>

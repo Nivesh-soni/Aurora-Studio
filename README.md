@@ -7,7 +7,6 @@ Aurora Studio is a React and Node.js browser video editor with media, text, shap
 - Node.js 20 or newer
 - MongoDB
 - Clerk application credentials
-- FFmpeg and FFprobe (required for export)
 - Cloudinary credentials (optional)
 - Redis and BullMQ are not required
 
@@ -54,7 +53,7 @@ Cloudinary is optional. Without credentials, uploads continue to work using loca
 
 ## FFmpeg
 
-Install FFmpeg, FFprobe, and TrueType fonts in the server environment and make the binaries available on `PATH`. The `FFMPEG_PATH`, `FFPROBE_PATH`, `AURORA_FONT_PATH`, and `AURORA_EMOJI_FONT_PATH` variables are optional overrides for deployments where the defaults are unavailable; do not copy machine-specific absolute paths between environments. Text export uses system font fallbacks, including DejaVu on Linux and Arial on Windows.
+The server dependencies include platform-specific FFmpeg and FFprobe binaries, so no machine-specific paths are needed. Run `npm install` in `server` on the same OS/architecture where the API will run; users accessing a hosted site do not need FFmpeg on their own laptops. For deployments, install server dependencies in the target environment rather than copying `node_modules` from another OS. Text export uses system font fallbacks, including DejaVu on Linux and Arial on Windows; `AURORA_FONT_PATH` and `AURORA_EMOJI_FONT_PATH` are optional overrides.
 
 ## Shapes
 

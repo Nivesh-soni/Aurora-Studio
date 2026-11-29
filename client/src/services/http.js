@@ -19,9 +19,12 @@ export async function uploadFiles(files, token, onProgress) {
   const response = await axios.post(`${API_URL}/api/media/upload`, data, {
     ...authenticatedRequest(token),
     onUploadProgress: (event) => {
-      if (event.total) onProgress?.(Math.round((event.loaded * 100) / event.total));
+      if (event.total) {
+        onProgress?.(Math.min(99, Math.round((event.loaded * 100) / event.total)));
+      }
     },
   });
+  onProgress?.(100);
   return response.data.assets;
 }
 
